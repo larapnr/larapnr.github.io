@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lara Pinar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a researcher-founder's home page, calm and precise
+   IDEA a diffuse optical tomography scan: light entering tissue, bending through it, and a reconstruction lighting up
+   PICTURE full-bleed night band: FEM mesh of a finger cross-section, ring of sources/detectors, photon banana paths, hot inflammation blob
+   COLOUR white ground, ink #141217, near-infrared red #c8102e as the working colour, hot colormap only inside the picture
+   TYPE Sora 600 display + Inter text
+   LAYOUT laptop: scan fills the band, name and links in its quiet left corner; phone: name, scan, links, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0c10);--ink:light-dark(#141217,#f1ecee);--mut:light-dark(#5b5560,#a9a1a8);--red:light-dark(#c8102e,#ff5a4a);--line:light-dark(#e7e2e5,#2a2429);--soft:light-dark(#faf5f6,#171216);--night:#0d0a0f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--night);color:#f1ecee;border-bottom:1px solid #241c22}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .me{font-family:Sora,sans-serif;font-weight:600;margin-right:auto;text-decoration:none}
+nav a.s{text-decoration:none;color:#cfc5cb;font-size:15px;padding:8px 0}
+nav a.s:hover{color:#fff}
+.hero{position:relative;background:var(--night);color:#f6f1f3;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding:clamp(40px,7vw,96px) max(5vw,16px)}
+.hero .txt{max-width:500px}
+.hero h1{font-size:clamp(44px,6vw,72px)}
+.hero p.role{font-size:19px;line-height:1.45;color:#ddd2d7;margin:18px 0 26px;max-width:30em}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #4a3b44;color:#f6f1f3;text-decoration:none;font-weight:500;font-size:15px;background:#17111a}
+.btn:hover,.btn:focus-visible{border-color:#ff5a4a;outline:none}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.off{border-style:dashed;opacity:.7}
+.draft{font-size:13px;color:#a79aa1;margin-top:14px}
+@media(min-width:900px){.hero{min-height:min(88svh,760px);display:grid;align-items:center}.hero .fig{position:absolute;inset:0;min-height:0}}
+@media(max-width:899px){.hero .fig{height:360px;margin-bottom:8px}}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:28px}
+.lead{font-size:20px;line-height:1.5;max-width:40em}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mut);font-size:15px}
+.facts dd{margin:0}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.proj article{border-top:2px solid var(--ink);padding-top:18px}
+.proj h3{font-size:23px;margin-bottom:6px}
+.proj .st{color:var(--red);font-weight:600;font-size:14px;margin-bottom:10px}
+.proj p{margin:0 0 10px}
+.proj .tools{color:var(--mut);font-size:14px}
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pubs li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.pubs .yr{font-family:Sora,sans-serif;font-weight:600;color:var(--red)}
+.pubs .t{font-weight:600;font-size:18px;line-height:1.35}
+.pubs .v{color:var(--mut);font-size:15px;margin-top:4px}
+.pubs a{color:var(--red)}
+.jm{background:light-dark(#c8102e,#3d0a14);color:#fff}
+.jm .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.jm h2{margin-bottom:16px}
+.jm .lead{color:#ffe9ec}
+.jm ul.wins{margin-top:48px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.shots{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.shots img{width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:6px;display:block;background:rgba(255,255,255,.1)}
+.jm .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.jm .links .cta{margin-top:0}
+.jm .cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+.jm ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.22)}
+.jm li{background:light-dark(#c8102e,#3d0a14);padding:18px 18px 20px}
+.jm li b{display:block;font-family:Sora,sans-serif;font-size:19px;font-weight:600;margin-bottom:2px}
+.jm li span{font-size:15px;color:#ffdde2}
+.jm .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-top:24px;border-radius:999px;background:#fff;color:#8e0a20;font-weight:600;text-decoration:none}
+.jm .cta.off{display:none}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.cv h3{font-size:20px;margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.tl .when{color:var(--mut);font-size:15px;white-space:nowrap}
+.tl b{display:block;font-weight:600}
+.tl span{color:var(--mut);font-size:15px}
+.empty{color:var(--mut);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+footer{background:var(--night);color:#e8dfe4}
+footer .g{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+footer h2{color:#fff;margin-bottom:10px}
+footer p{margin:0;color:#b8acb3}
+.fine{font-size:13px;color:#8d8189;margin-top:36px}
+@media(max-width:820px){.about,.proj,.jm .g,.cv{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:820px){.jm ul.wins{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.jm ul.wins{grid-template-columns:minmax(0,1fr)!important}.shots{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:44px}.hero .fig{height:300px}.pubs li,.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.jm ul{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="#top">Lara Pinar</a>
+  <a class="s" href="#about">About</a>
+  <a class="s" href="#research">Research</a>
+  <a class="s" href="#publications">Publications</a>
+  <a class="s" href="#jointly">Jointly Medical</a>
+  <a class="s" href="#cv">CV</a>
+  <a class="s" href="#news">News</a>
+  <a class="s" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="fig" id="scan" aria-label="Illustration of a diffuse optical tomography scan of a finger cross-section"></div>
+  <div class="wrap"><div class="txt">
+    <h1>Lara Pinar</h1>
+    <p class="role">I build software that turns light and microwaves into real-time images of the body. PhD candidate in Biomedical Engineering at NYU and co-founder of Jointly Medical.</p>
+    <div class="links" id="heroLinks"></div>
+  </div></div>
+</header>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>About</h2>
+    <p class="lead">I build software for medical imaging: the math, algorithms and machine learning that turn raw sensor data into pictures of what is happening inside the body.</p>
+    <p>I'm a PhD candidate in Biomedical Engineering at New York University, working in the Clinical Biophotonics Laboratory. My focus is mathematical modeling, algorithm development and machine learning, built into high-performance software for optical and microwave imaging.</p>
+    <p>I'm also co-founder of Jointly Medical, where we're developing wearable devices that use near-infrared light to give real-time, 3D images of joint inflammation.</p>
+    <p>Before NYU, I earned an M.Sc. in Medical Engineering and a B.Sc. in Mechanical Engineering at the Technical University of Munich, with research in diagnostic and imaging applications in healthcare.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Now</dt><dd>PhD, Biomedical Engineering, NYU</dd></div>
+    <div><dt>Graduating</dt><dd>May 2027</dd></div>
+    <div><dt>Lab</dt><dd>Clinical Biophotonics Laboratory</dd></div>
+    <div><dt>Company</dt><dd>Jointly Medical, technical lead &amp; co-founder</dd></div>
+    <div><dt>Methods</dt><dd>Numerical methods, FEM modeling, image reconstruction, deep learning</dd></div>
+    <div><dt>Tools</dt><dd>MATLAB, Python, PyTorch, HPC (SLURM)</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="research" style="background:var(--soft)"><div class="wrap">
+  <h2>Research</h2>
+  <div class="proj" id="projects"></div>
+</div></section>
+
+<section class="band" id="publications"><div class="wrap">
+  <h2>Publications</h2>
+  <ul class="pubs" id="pubs"></ul>
+</div></section>
+
+<section class="band jm" id="jointly"><div class="wrap">
+  <div class="g">
+    <div>
+      <h2>Jointly Medical</h2>
+      <p class="lead">A healthcare venture building LOTIS: a comfortable, non-invasive wearable that uses near-infrared light to show joint inflammation in real time and in 3D.</p>
+      <p>People with lupus and rheumatoid arthritis are still assessed largely by eye and by touch, and it can take months to know whether a treatment is working. LOTIS gives clinicians objective inflammation data at the point of care, with no radiation and no needles. Our mission is to give patients and their doctors better tools to monitor joint health, so care improves and daily life gets easier.</p>
+      <p>I'm co-founder and technical lead, responsible for all of the company's software, from real-time image reconstruction to the device software.</p>
+      <div class="links">
+        <a class="cta" id="jmLink" href="#">Visit Jointly Medical</a>
+        <a class="cta ghost" id="jmIn" href="#">Follow on LinkedIn</a>
+      </div>
+    </div>
+    <div class="shots">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1200,fit=crop/jYMs5FEhjcDgPflU/lotisbluewhite-djMWUpqrVP1I8ApT.jpg" alt="The LOTIS device" loading="lazy" onerror="this.remove()">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=690,fit=crop/jYMs5FEhjcDgPflU/whatsapp-image-2026-02-13-at-12.07.40-5-L5vKWA63niDkC1hJ.jpeg" alt="Jointly Medical" loading="lazy" onerror="this.remove()">
+    </div>
+  </div>
+  <ul class="wins">
+    <li><b>Clinical paper</b><span>Published in Biosensors, 2026</span></li>
+    <li><b>Patent</b><span>Application filed</span></li>
+    <li><b>Grants</b><span>Funding awarded</span></li>
+    <li><b>Finalist</b><span>NYU Entrepreneurs Challenge</span></li>
+    <li><b>Clinical partner</b><span>Hospital for Special Surgery (HSS)</span></li>
+    <li><b>Speaker &amp; mentor</b><span>Panelist at the NYU Entrepreneurial Institute</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="cv"><div class="wrap cv">
+  <div>
+    <h3>Education and experience</h3>
+    <ul class="tl" id="exp"></ul>
+  </div>
+  <div>
+    <h3>Certificates and awards</h3>
+    <ul class="tl" id="certs"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="news" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>News</h2>
+  <ul class="pubs" id="newsList"></ul>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div class="g">
+    <div>
+      <h2>Get in touch</h2>
+      <p id="mailLine">New York, NY</p>
+    </div>
+    <div class="links" id="footLinks"></div>
+  </div>
+  <p class="fine">© <span id="yr"></span> Lara Pinar. Illustration: a schematic diffuse optical tomography scan, not patient data.</p>
+</div></footer>
+
+<script>
+{
+/* ===== Edit everything below this line ===== */
+const LINKS = {
+  github:   "https://github.com/larapnr",
+  linkedin: "https://www.linkedin.com/in/lara-pinar/",
+  orcid:    "https://orcid.org/0009-0002-5651-6084",
+  email:    "larapinar@googlemail.com",
+  jointly:  "https://jointlymedical.com",
+  jointlyLinkedin: "https://www.linkedin.com/company/jointly-medical/"
+};
+// NEWS: newest first. d = date shown, t = headline, u = optional link
+const NEWS = [
+  {d:"Dec 2026", t:"Selected for the AI Future Leaders program; attending the AI Summit in New York, Dec 9–10", u:""},
+  {d:"Nov 2026", t:"uSENSIR, our ultrafast microwave imaging method, accepted with revisions in the IEEE Journal of Microwaves", u:""},
+  {d:"2026", t:"Panelist speaker at the NYU Entrepreneurial Institute", u:""},
+  {d:"Mar 2026", t:"LOTIS paper published in Biosensors: real-time optical imaging for lupus arthritis", u:"https://doi.org/10.3390/bios16040184"},
+  {d:"2025", t:"PDE-constrained microwave tomography paper published in IEEE Transactions on Computational Imaging", u:"https://ieeexplore.ieee.org/document/11229881"}
+];
+const PROJECTS = [
+  {t:"LOTIS: real-time 3D imaging of lupus arthritis", s:"Published in Biosensors (MDPI), 2026. Patent applied.",
+   d:"A wearable that shines harmless near-infrared light through the finger joints and turns what comes out into live 3D maps of blood flow. In a first patient study, joints affected by lupus responded differently from healthy ones, pointing to an objective way to measure arthritis instead of judging it by eye. Developed in collaboration with HSS.",
+   k:"Near-infrared optics, real-time 3D image reconstruction, wearable hardware", u:"https://doi.org/10.3390/bios16040184"},
+  {t:"Real-time microwave tomographic imaging", s:"PhD research",
+   d:"Microwave imaging can see inside the body without radiation, using hardware far cheaper and more portable than CT or MRI, which makes it promising for stroke detection and breast cancer screening. The catch is speed: turning antenna measurements into an image is a hard math problem. My work makes that step fast enough for real-time use.",
+   k:"MATLAB, physics-based simulation, antenna calibration"},
+  {t:"uSENSIR: ultrafast microwave tomography", s:"Accepted with revisions, IEEE Journal of Microwaves",
+   d:"Most methods refine an image over many slow rounds of simulation. uSENSIR works out in advance how each region of the body affects each antenna reading, then builds the image in a single step, using image compression to keep the problem small. Tested on simulated brain models and real measured data.",
+   k:"Inverse problems, sparse reconstruction, image compression", u:""},
+  {t:"PDE-constrained microwave tomography", s:"IEEE Transactions on Computational Imaging, 2025. Patented.",
+   d:"Instead of solving the physics and the image one after the other, this method solves both at once. It reconstructs images 11 to 28 times faster than a standard approach while staying stable with noisy data.",
+   k:"Numerical optimization, finite-volume modeling", u:"https://ieeexplore.ieee.org/document/11229881"},
+  {t:"Machine learning for patient-specific anatomy", s:"In progress",
+   d:"Every patient's anatomy is a little different, and building an accurate 3D model for each person normally takes heavy simulation. I'm training neural networks that generate a patient-specific model in an instant from a few shape measurements, so imaging can stay real-time.",
+   k:"Python, PyTorch, NYU HPC"},
+  {t:"Transabdominal fetal oximetry", s:"Collaboration with UC Davis",
+   d:"Analysis of near-infrared light measurements aimed at reading a baby's blood oxygen levels through the mother's abdomen, without anything invasive.",
+   k:"Near-infrared spectroscopy, signal processing"}
+];
+const PUBS = [
+  {y:"2026", t:"Patient-Friendly Real-Time Optical Tomographic Imaging System (LOTIS) for Lupus Arthritis", a:"M. A. Bardien, L. Pinar, A. Marone, A. Nordmann-Gomes, L. Khalili, S. Suh, S. H. Kim, A. D. Askanase, A. H. Hielscher", v:"Biosensors (MDPI) 16(4), 184", u:"https://doi.org/10.3390/bios16040184"},
+  {y:"2026", t:"Ultrafast Microwave Tomographic Imaging via uSENSIR with DCT Compression", a:"", v:"IEEE Journal of Microwaves, accepted with revisions", u:""},
+  {y:"2025", t:"Accelerated Microwave Tomographic Imaging With a PDE-Constrained Optimization Method", a:"S. H. Kim, L. Pinar, A. H. Hielscher", v:"IEEE Transactions on Computational Imaging, vol. 11", u:"https://ieeexplore.ieee.org/document/11229881"}
+];
+const EXP = [
+  {w:"to 2027", t:"PhD Candidate, Biomedical Engineering", s:"New York University, Clinical Biophotonics Laboratory"},
+  {w:"Ongoing", t:"Co-founder & Technical Lead", s:"Jointly Medical"},
+  {w:"", t:"M.Sc., Medical Engineering", s:"Technical University of Munich"},
+  {w:"", t:"B.Sc., Mechanical Engineering", s:"Technical University of Munich"}
+];
+const CERTS = [
+  {w:"", t:"Finalist, NYU Entrepreneurs Challenge", s:"NYU Entrepreneurial Institute"},
+  {w:"", t:"Translational Healthcare Initiative Award", s:"New York University"},
+  {w:"", t:"Mentor, WoMentoring program", s:"Technical University of Munich"}
+  // add more like: {w:"2026", t:"Certificate name", s:"Issuer"}
+];
+/* ===== End of editable section ===== */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON={
+  github:'<path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/>',
+  linkedin:'<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.06 3.8-2.06 4.06 0 4.84 2.67 4.84 6.15V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.9 1.28-1.9 2.6V21h-4V9.75Z"/>',
+  orcid:'<path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM8.3 17.3H6.7V8.6h1.6v8.7ZM7.5 7.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm3 9.7V8.6h3.4c3.2 0 4.7 2.3 4.7 4.35 0 2.2-1.7 4.35-4.7 4.35h-3.4Zm1.6-1.45h1.7c2.4 0 3-1.8 3-2.9 0-1.8-1.2-2.9-3.1-2.9h-1.6v5.8Z"/>',
+  scholar:'<path d="M12 2 1 9l4 2.5V17c0 2 3.1 4 7 4s7-2 7-4v-5.5l2-1.25V16h2V9L12 2Zm0 2.4L19.3 9 12 13.6 4.7 9 12 4.4Z"/>',
+  email:'<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.3V17h16V7.3l-8 5.4-8-5.4ZM5.6 7 12 11.3 18.4 7H5.6Z"/>'
+};
+const NAMES={linkedin:"LinkedIn",github:"GitHub",orcid:"ORCID",email:"Email"};
+const linkHTML=()=>Object.keys(NAMES).filter(k=>LINKS[k]).map(k=>{
+  const v=LINKS[k]; const href=v?(k==="email"?"mailto:"+v:v):"#";
+  return `<a class="btn${v?"":" off"}" href="${esc(href)}"${v&&k!=="email"?' target="_blank" rel="noopener"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${NAMES[k]}</a>`;
+}).join("");
+document.getElementById("heroLinks").innerHTML=linkHTML();
+document.getElementById("footLinks").innerHTML=linkHTML();
+if(LINKS.email) document.getElementById("mailLine").textContent=LINKS.email+" · New York, NY";
+const jm=document.getElementById("jmLink");
+if(LINKS.jointly){jm.href=LINKS.jointly;jm.target="_blank";jm.rel="noopener"}else jm.classList.add("off");
+const jin=document.getElementById("jmIn");
+if(LINKS.jointlyLinkedin){jin.href=LINKS.jointlyLinkedin;jin.target="_blank";jin.rel="noopener"}else jin.remove();
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+document.getElementById("projects").innerHTML=PROJECTS.map(p=>`<article><h3>${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</h3><div class="st">${esc(p.s)}</div><p>${esc(p.d)}</p><div class="tools">${esc(p.k)}</div></article>`).join("");
+document.getElementById("pubs").innerHTML=PUBS.map(p=>`<li><div class="yr">${esc(p.y)}</div><div><div class="t">${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</div>${p.a?`<div class="v">${esc(p.a).replace("L. Pinar","<b>L. Pinar</b>")}</div>`:""}<div class="v">${esc(p.v)}</div></div></li>`).join("");
+document.getElementById("newsList").innerHTML=NEWS.map(n=>`<li><div class="yr">${esc(n.d)}</div><div><div class="t">${n.u?`<a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>`:esc(n.t)}</div></div></li>`).join("");
+const tl=a=>a.map(e=>`<li><div class="when">${esc(e.w)}</div><div><b>${esc(e.t)}</b><span>${esc(e.s)}</span></div></li>`).join("");
+document.getElementById("exp").innerHTML=tl(EXP);
+document.getElementById("certs").outerHTML=CERTS.length?`<ul class="tl">${tl(CERTS)}</ul>`:`<p class="empty">Certificates will be listed here.</p>`;
+
+/* ===== Hero illustration: DOT scan of a finger cross-section ===== */
+const host=document.getElementById("scan");
+const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const draw=()=>{
+  const W=host.clientWidth,H=host.clientHeight; if(!W||!H) return;
+  const wide=W>=900;
+  const cx=wide?W*0.70:W/2, cy=H/2;
+  const R=Math.min(H*0.36,wide?W*0.22:W*0.38);
+  const rx=R, ry=R*0.84;
+  let o=`<defs>
+    <radialGradient id="tis" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3a1119"/><stop offset="1" stop-color="#1a0b10"/></radialGradient>
+    <radialGradient id="hot"><stop offset="0" stop-color="#fff6c8"/><stop offset=".22" stop-color="#ffc23a"/><stop offset=".5" stop-color="#f2422c"/><stop offset=".78" stop-color="#9e1027" stop-opacity=".55"/><stop offset="1" stop-color="#9e1027" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#c8102e" stop-opacity=".28"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></radialGradient>
+    <clipPath id="cl"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>
+  </defs>`;
+  o+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx*1.9}" ry="${ry*1.9}" fill="url(#halo)"/>`;
+  o+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#tis)" stroke="#6a2a36" stroke-width="1.5"/>`;
+  // FEM-style mesh: concentric rings of nodes, joined into triangles
+  const rings=7, pts=[];
+  for(let k=0;k<=rings;k++){const n=k?6*k:1,row=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI+(k%2?0.25:0);row.push([cx+rx*k/rings*Math.cos(a),cy+ry*k/rings*Math.sin(a)])}pts.push(row)}
+  let m="";
+  for(let k=1;k<=rings;k++){const r=pts[k],p=pts[k-1];r.forEach((q,i)=>{const nx=r[(i+1)%r.length];m+=`M${q[0].toFixed(1)} ${q[1].toFixed(1)}L${nx[0].toFixed(1)} ${nx[1].toFixed(1)}`;const j=Math.round(i*p.length/r.length)%p.length;m+=`M${q[0].toFixed(1)} ${q[1].toFixed(1)}L${p[j][0].toFixed(1)} ${p[j][1].toFixed(1)}`})}
+  o+=`<path d="${m}" stroke="#ffffff" stroke-opacity=".09" fill="none" stroke-width="1"/>`;
+  // bone
+  o+=`<ellipse cx="${cx-rx*0.08}" cy="${cy+ry*0.06}" rx="${rx*0.36}" ry="${ry*0.33}" fill="#120a0e" stroke="#7d5560" stroke-opacity=".6" stroke-width="1.5"/>`;
+  // reconstructed absorption (inflamed synovium)
+  const bx=cx+rx*0.38,by=cy-ry*0.30;
+  o+=`<g clip-path="url(#cl)"><ellipse cx="${bx}" cy="${by}" rx="${rx*0.42}" ry="${ry*0.36}" fill="url(#hot)"/></g>`;
+  // optodes
+  const N=16, op=[];
+  for(let i=0;i<N;i++){const a=i/N*2*Math.PI-Math.PI/2;op.push([cx+rx*1.1*Math.cos(a),cy+ry*1.1*Math.sin(a),a])}
+  const src=5, dets=[3,2,1,0,15];
+  let paths="";
+  dets.forEach((d,ix)=>{const s=op[src],t=op[d];const mx=(s[0]+t[0])/2,my=(s[1]+t[1])/2;const ctl=[mx+(cx-mx)*(0.55+ix*0.08),my+(cy-my)*(0.55+ix*0.08)];
+    const dd=`M${s[0].toFixed(1)} ${s[1].toFixed(1)}Q${ctl[0].toFixed(1)} ${ctl[1].toFixed(1)} ${t[0].toFixed(1)} ${t[1].toFixed(1)}`;
+    paths+=`<path id="p${ix}" d="${dd}" stroke="#ff7a5c" stroke-opacity=".55" stroke-width="${R*0.05}" fill="none" stroke-linecap="round" style="mix-blend-mode:screen"/>`;
+    paths+=`<path d="${dd}" stroke="#ffd2c4" stroke-opacity=".7" stroke-width="1" fill="none"/>`;
+    if(!still) paths+=`<circle r="3.5" fill="#fff4dc"><animateMotion dur="${2.6+ix*0.35}s" repeatCount="indefinite" begin="${ix*0.4}s"><mpath href="#p${ix}"/></animateMotion></circle>`;
+  });
+  o+=`<g clip-path="url(#cl)">${paths}</g>`;
+  op.forEach((p,i)=>{
+    if(i===src) o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${Math.max(6,R*0.045)}" fill="#ff5a3c" stroke="#ffd9cf" stroke-width="2"/>`;
+    else o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${Math.max(4,R*0.03)}" fill="${dets.includes(i)?"#ffd9cf":"#0d0a0f"}" stroke="#ffd9cf" stroke-opacity="${dets.includes(i)?1:.55}" stroke-width="1.5"/>`;
+  });
+  if(W>=520){
+    const lx=cx-rx*0.1, ly=cy-ry*1.32;
+    o+=`<path d="M${bx} ${by-ry*0.1}L${lx+70} ${ly+6}" stroke="#ffd9cf" stroke-opacity=".7" fill="none"/>`;
+    o+=`<text x="${lx}" y="${ly}" fill="#f6e6ea" font-size="14" font-family="Inter,sans-serif">Reconstructed absorption</text>`;
+    const s=op[src];
+    o+=`<text x="${s[0]}" y="${s[1]+R*0.045+22}" text-anchor="middle" fill="#f6e6ea" font-size="14" font-family="Inter,sans-serif">Light source</text>`;
+  }
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true">${o}</svg>`;
+};
+const ro=new ResizeObserver(draw); ro.observe(host);
+}
+</script>
+</body>
+</html>
