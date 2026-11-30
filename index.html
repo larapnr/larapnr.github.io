@@ -196,7 +196,7 @@ footer p{margin:0;color:#b8acb3}
   <div class="g">
     <div>
       <h2>Get in touch</h2>
-      <p id="mailLine">New York, NY</p>
+      <p>New York, NY</p>
     </div>
     <div class="links" id="footLinks"></div>
   </div>
@@ -226,8 +226,8 @@ const PROJECTS = [
   {t:"LOTIS: real-time 3D imaging of lupus arthritis", s:"Published in Biosensors (MDPI), 2026. Patent applied.",
    d:"A wearable that shines harmless near-infrared light through the finger joints and turns what comes out into live 3D maps of blood flow. In a first patient study, joints affected by lupus responded differently from healthy ones, pointing to an objective way to measure arthritis instead of judging it by eye. Developed in collaboration with HSS.",
    k:"Near-infrared optics, real-time 3D image reconstruction, wearables", u:"https://doi.org/10.3390/bios16040184"},
-  {t:"Microwave tomographic imaging", s:"SENSIR: accepted with revisions, IEEE Journal of Microwaves. PDE-constrained method: IEEE Transactions on Computational Imaging, 2025, patented.",
-   d:"Microwave imaging sees inside the body without radiation, using cheaper and more portable hardware than CT or MRI, which makes it promising for stroke detection and breast cancer screening. The bottleneck is speed. I develop methods that make it fast: uSENSIR builds the image in a single step instead of many slow rounds, and the PDE-constrained method solves the physics and the image at once, running 11 to 28 times faster than a standard approach.",
+  {t:"Microwave tomographic imaging", s:"SENSIR: accepted with revisions, IEEE Journal of Microwaves.<br> PDE-constrained method: IEEE Transactions on Computational Imaging, 2025, patented.",
+   d:"Microwave imaging sees inside the body without radiation, using cheaper and more portable hardware than CT or MRI, which makes it promising for stroke detection and breast cancer screening. The bottleneck is speed. I develop methods that make it fast: SENSIR is able to reconstruct sub-second images, and the PDE-constrained method 11 to 28 times faster than a standard approach.",
    k:"MATLAB, Finite element methods, numerical optimization", u:"https://ieeexplore.ieee.org/document/11229881"},
   {t:"Machine learning for patient-specific anatomy", s:"In progress",
    d:"Every patient's anatomy is a little different, and building an accurate 3D model for each person normally takes heavy simulation. I'm training neural networks that generate a patient-specific model in an instant from a few shape measurements, so imaging can stay real-time.",
@@ -238,7 +238,7 @@ const PROJECTS = [
 ];
 const PUBS = [
   {y:"2026", t:"Patient-Friendly Real-Time Optical Tomographic Imaging System (LOTIS) for Lupus Arthritis", a:"M. A. Bardien, L. Pinar, A. Marone, A. Nordmann-Gomes, L. Khalili, S. Suh, S. H. Kim, A. D. Askanase, A. H. Hielscher", v:"Biosensors (MDPI) 16(4), 184", u:"https://doi.org/10.3390/bios16040184"},
-  {y:"2026", t:"Ultrafast Microwave Tomographic Imaging via uSENSIR with DCT Compression", a:"L. Pinar, S. H. Kim, A. H. Hielscher", v:"IEEE Journal of Microwaves, accepted with revisions", u:""},
+  {y:"2026", t:"Ultrafast Microwave Tomographic Imaging via SENSIR with DCT Compression", a:"L. Pinar, S. H. Kim, A. H. Hielscher", v:"IEEE Journal of Microwaves, accepted with revisions", u:""},
   {y:"2025", t:"Accelerated Microwave Tomographic Imaging With a PDE-Constrained Optimization Method", a:"S. H. Kim, L. Pinar, A. H. Hielscher", v:"IEEE Transactions on Computational Imaging, vol. 11", u:"https://ieeexplore.ieee.org/document/11229881"}
 ];
 const EXP = [
