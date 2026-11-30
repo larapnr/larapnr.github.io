@@ -287,7 +287,7 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 document.getElementById("projects").innerHTML=PROJECTS.map(p=>`<article><h3>${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</h3><div class="st">${esc(p.s).replace(/&lt;br&gt;/g,"<br>")}</div><p>${esc(p.d)}</p><div class="tools">${esc(p.k)}</div></article>`).join("");
 document.getElementById("pubs").innerHTML=PUBS.map(p=>`<li><div class="yr">${esc(p.y)}</div><div><div class="t">${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</div>${p.a?`<div class="v">${esc(p.a).replace("L. Pinar","<b>L. Pinar</b>")}</div>`:""}<div class="v">${esc(p.v)}</div></div></li>`).join("");
 document.getElementById("newsList").innerHTML=NEWS.map(n=>`<li><div class="yr">${esc(n.d)}</div><div><div class="t">${n.u?`<a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>`:esc(n.t)}</div></div></li>`).join("");
-const tl=a=>a.map(e=>`<li><div class="when">${esc(e.w)}</div><div><b>${esc(e.t)}</b><span>${esc(e.s)}</span></div></li>`).join("");
+const tl=a=>a.map(e=>`<li${e.w?"":' style="grid-template-columns:minmax(0,1fr)"'}>${e.w?`<div class="when">${esc(e.w)}</div>`:""}<div><b>${esc(e.t)}</b><span>${esc(e.s)}</span></div></li>`).join("");
 document.getElementById("exp").innerHTML=EXP.map(e=>`<li class="${e.e?"e":""}"><div class="y">${esc(e.y)}</div><b>${esc(e.t)}</b><span>${esc(e.s)}</span></li>`).join("");
 document.getElementById("certs").outerHTML=CERTS.length?`<ul class="tl">${tl(CERTS)}</ul>`:`<p class="empty">Certificates will be listed here.</p>`;
 
