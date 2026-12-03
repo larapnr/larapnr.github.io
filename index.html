@@ -114,7 +114,11 @@ footer p{margin:0;color:#b8acb3}
 .sc span{font-size:clamp(12px,1.3vw,15px);color:#ffdde2}
 @media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px;order:-1}}
 @media(prefers-reduced-motion:reduce){.portrait .pulse{display:none}}
-@media(max-width:600px){.sh b{white-space:normal;font-size:12px;line-height:1.2}.sc span{font-size:11px}.sh,.sc{gap:4px}}   
+@media(max-width:600px){.sh b{white-space:normal;font-size:12px;line-height:1.2}.sc span{font-size:11px}.sh,.sc{gap:4px}}  
+.snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
 </style>
 </head>
 <body>
@@ -129,7 +133,7 @@ footer p{margin:0;color:#b8acb3}
   <a class="s" href="#contact">Contact</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap hg">
+<header class="hero" id="top"><div class="snow" id="snow"></div><div class="wrap hg">
   <div class="txt">
     <h1>Lara Pinar</h1>
     <p class="role">I build fast, physics-informed software and machine learning for medical imaging and diagnostics. PhD candidate in Biomedical Engineering at NYU and co-founder of Jointly Medical.</p>
@@ -313,12 +317,15 @@ o+=`<circle cx="${P[src][0]}" cy="${P[src][1]}" r="110" fill="url(#hot)" opacity
 o+=`<circle cx="200" cy="200" r="${R}" fill="none" stroke="#6a2a36"/><circle cx="200" cy="200" r="146" fill="none" stroke="#fff" stroke-opacity=".12" stroke-dasharray="2 6"/>`;
 o+=`<image href="lara.png" x="72" y="72" width="256" height="256" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)"/>`;
 o+=`<circle cx="200" cy="200" r="128" fill="none" stroke="#ffd9cf" stroke-opacity=".5"/>`;
+o+=`<g class="hat" transform="translate(0 0)"><path d="M150 122 C170 70 225 40 272 52 C258 70 256 92 258 114 Z" fill="#d42a2a"/><path d="M200 70 C230 52 255 48 272 52" stroke="#a51d1d" stroke-width="6" fill="none" opacity=".5"/><rect x="140" y="108" width="128" height="24" rx="12" fill="#fff" transform="rotate(-6 204 120)"/><circle cx="274" cy="52" r="13" fill="#fff"/></g>`;   
 let pul="";
 dets.forEach((d,i)=>{const s=P[src],t=P[d],mx=(s[0]+t[0])/2,my=(s[1]+t[1])/2,qx=C+(mx-C)*.85,qy=C+(my-C)*.85,dd=`M${s[0]} ${s[1]}Q${qx} ${qy} ${t[0]} ${t[1]}`;
   o+=`<path id="lp${i}" d="${dd}" stroke="#ff7a5c" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   pul+=`<circle r="3" fill="#fff4dc"><animateMotion dur="${2.4+i*.3}s" repeatCount="indefinite" begin="${i*.4}s"><mpath href="#lp${i}"/></animateMotion></circle>`});
 P.forEach((p,i)=>{o+=i===src?`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#ff5a3c" stroke="#ffd9cf" stroke-width="2"/>`:`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${dets.includes(i)?"#ffd9cf":"#0d0a0f"}" stroke="#ffd9cf" stroke-opacity=".6" stroke-width="1.5"/>`});
 host.innerHTML=o+`<g class="pulse">${pul}</g>`;
+const sn=document.getElementById("snow");
+sn.innerHTML=Array.from({length:60},()=>{const s=2+Math.random()*4;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(6+Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join("");   
 }
 </script>
 </body>
