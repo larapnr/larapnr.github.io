@@ -317,7 +317,7 @@ o+=`<circle cx="${P[src][0]}" cy="${P[src][1]}" r="110" fill="url(#hot)" opacity
 o+=`<circle cx="200" cy="200" r="${R}" fill="none" stroke="#6a2a36"/><circle cx="200" cy="200" r="146" fill="none" stroke="#fff" stroke-opacity=".12" stroke-dasharray="2 6"/>`;
 o+=`<image href="lara.png" x="72" y="72" width="256" height="256" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)"/>`;
 o+=`<circle cx="200" cy="200" r="128" fill="none" stroke="#ffd9cf" stroke-opacity=".5"/>`;
-o+=`<g class="hat" transform="translate(0 0)"><path d="M150 122 C170 70 225 40 272 52 C258 70 256 92 258 114 Z" fill="#d42a2a"/><path d="M200 70 C230 52 255 48 272 52" stroke="#a51d1d" stroke-width="6" fill="none" opacity=".5"/><rect x="140" y="108" width="128" height="24" rx="12" fill="#fff" transform="rotate(-6 204 120)"/><circle cx="274" cy="52" r="13" fill="#fff"/></g>`;   
+o+=`<g class="hat" transform="translate(4 16) rotate(14 204 120)"><path d="M150 122 C170 70 225 40 272 52 C258 70 256 92 258 114 Z" fill="#d42a2a"/><path d="M200 70 C230 52 255 48 272 52" stroke="#a51d1d" stroke-width="6" fill="none" opacity=".5"/><rect x="140" y="108" width="128" height="24" rx="12" fill="#fff" transform="rotate(-6 204 120)"/><circle cx="274" cy="52" r="13" fill="#fff"/></g>`;   
 let pul="";
 dets.forEach((d,i)=>{const s=P[src],t=P[d],mx=(s[0]+t[0])/2,my=(s[1]+t[1])/2,qx=C+(mx-C)*.85,qy=C+(my-C)*.85,dd=`M${s[0]} ${s[1]}Q${qx} ${qy} ${t[0]} ${t[1]}`;
   o+=`<path id="lp${i}" d="${dd}" stroke="#ff7a5c" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>`;
