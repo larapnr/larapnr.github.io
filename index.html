@@ -313,7 +313,7 @@ const C=200,R=165,P=[];
 for(let i=0;i<16;i++){const a=i/16*2*Math.PI;P.push([C+R*Math.cos(a),C+R*Math.sin(a)])}
 const src=14,dets=[12,13,15,0];
 let o=`<defs><clipPath id="ph"><circle cx="200" cy="200" r="128"/></clipPath><radialGradient id="hot"><stop offset="0" stop-color="#ffc23a"/><stop offset=".45" stop-color="#f2422c" stop-opacity=".7"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></radialGradient></defs>`;
-o+=`<circle cx="${P[src][0]}" cy="${P[src][1]}" r="110" fill="url(#hot)" opacity=".55"/>`;
+o+=`<circle cx="${P[src][0]}" cy="${P[src][1]}" r="55" fill="url(#hot)" opacity=".55"/>`;
 o+=`<circle cx="200" cy="200" r="${R}" fill="none" stroke="#6a2a36"/><circle cx="200" cy="200" r="146" fill="none" stroke="#fff" stroke-opacity=".12" stroke-dasharray="2 6"/>`;
 o+=`<image href="lara.png" x="72" y="72" width="256" height="256" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)"/>`;
 o+=`<circle cx="200" cy="200" r="128" fill="none" stroke="#ffd9cf" stroke-opacity=".5"/>`;
